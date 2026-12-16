@@ -1,0 +1,7 @@
+{
+  "name": "ticket",
+  "version": "2.4.0",
+  "description": "Workflow par issues GitHub : create, triage, next, fix, feature, merge, hotfix et mise-en-prod (/ticket:fix, /ticket:triage…).",
+  "author": { "name": "m27bay" },
+  "keywords": ["github", "issues", "workflow", "projets"]
+}

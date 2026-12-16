@@ -1,0 +1,11 @@
+{
+  "name": "plugin-ticket",
+  "owner": { "name": "m27bay" },
+  "plugins": [
+    {
+      "name": "ticket",
+      "source": "./",
+      "description": "Workflow par issues GitHub : create, triage, next, fix, feature, merge, hotfix et mise-en-prod (/ticket:fix, /ticket:triage…)."
+    }
+  ]
+}
