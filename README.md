@@ -7,7 +7,7 @@ Des skills pour travailler par issues GitHub :
 - **`/ticket:next`** : propose le prochain ticket du backlog du tableau, trié par priorité et taille (dans un sous-agent).
 - **`/ticket:move <N> [colonne]`** : déplace l'issue dans une autre colonne (Status) du tableau ; sans colonne, liste les colonnes et demande.
 - **`/ticket:fix <N>`** / **`/ticket:feature <N>`** : corrige un bug ou implémente une feature dans un worktree, puis ouvre une PR après confirmation.
-- **`/ticket:merge <PR>`** : vérifie la revue et les checks, fusionne après confirmation, puis supprime le worktree et les branches. Sur une PR déjà fusionnée, fait seulement ce nettoyage. Les issues restent ouvertes jusqu'à la mise en prod, sauf pour un hotfix (fermées et en Done dès la fusion).
+- **`/ticket:merge <PR>`** : vérifie la revue et les checks, fusionne après confirmation, puis supprime le worktree et les branches. Sur une PR déjà fusionnée, fait seulement ce nettoyage (plus, pour un hotfix pas encore tagué, la fermeture des issues, le tag, le build et le report). Les issues restent ouvertes jusqu'à la mise en prod, sauf pour un hotfix (fermées et en Done dès la fusion).
 - **`/ticket:hotfix <N>`** : corrige un bug depuis la branche de prod, PR vers la prod ; après `merge`, tag de correctif, build prod et PR de report dans la branche de base.
 - **`/ticket:mise-en-prod [version]`** : tests, fusion de la branche de base dans la branche de prod, tag `vX.Y.Z`, push après confirmation, ferme les issues livrées et passe leur carte en Done, puis build prod.
 - `project` : procédures GitHub Projects utilisées par les autres skills (le Project lié au dépôt, champs Status, Priority, Size…).
