@@ -17,6 +17,7 @@ Lis la section « Workflow tickets » du CLAUDE.md : `<base>` = « Branche de ba
 - Si un test échoue et que tu ne sais pas le corriger proprement, arrête-toi et fais un rapport : ne désactive pas de test, ne saute pas de hook.
 
 ## 1. Plan
+Renomme la session : procédure « Renommer la session » du skill `procedures`, avec `<n>` = $ARGUMENTS et le type hotfix.
 Si le plan de `/ticket:triage $ARGUMENTS` figure déjà dans la conversation, reprends-le. Sinon, invoque le skill `ticket:triage` avec `$ARGUMENTS` (outil Skill) : il analyse le code dans un sous-agent et ne renvoie que le plan. Ne refais pas cette analyse toi-même dans la conversation. Si tu ne peux pas l'invoquer, lance un sous-agent de type Plan chargé de suivre `${CLAUDE_SKILL_DIR}/../triage/SKILL.md` pour l'issue $ARGUMENTS, et reprends le plan qu'il rend. Si le ticket n'est pas un bug, arrête-toi : un hotfix ne sert qu'à corriger la prod.
 
 ## 2. Worktree depuis la prod

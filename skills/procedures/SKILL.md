@@ -1,6 +1,6 @@
 ---
 name: procedures
-description: Procédures partagées du plugin ticket — nettoyage du worktree et des branches d'une PR fusionnée, suite d'un hotfix fusionné (tag, build prod, report dans la branche de base). Appelées par fix, feature, hotfix et merge.
+description: Procédures partagées du plugin ticket — renommage de la session au début d'un ticket, nettoyage du worktree et des branches d'une PR fusionnée, suite d'un hotfix fusionné (tag, build prod, report dans la branche de base). Appelées par fix, feature, hotfix et merge.
 user-invocable: false
 ---
 
@@ -8,6 +8,13 @@ user-invocable: false
 
 Ces procédures sont appelées par `fix`, `feature`, `hotfix` et `merge`. Lance toutes les commandes depuis la copie principale : `<root>` = `git rev-parse --show-toplevel` de la copie principale, pas d'un worktree.
 Réglages lus dans la section « Workflow tickets » du CLAUDE.md : `<base>` = « Branche de base » (à défaut : branche par défaut du dépôt), `<prod>` = « Branche de prod » (à défaut : `<base>`), `<test>` = « Test » (à défaut : les commandes de test du projet), `<build>` = « Build prod » (à défaut : « aucun »).
+
+## Renommer la session
+Entrée : `<n>`, le numéro de l'issue, et le type de ticket (fix, feature ou hotfix).
+
+1. Titre : `#<n> <titre de l'issue>`, préfixé `hotfix ` pour un hotfix, tronqué à 60 caractères environ. Si le titre de l'issue n'est pas déjà connu : `gh issue view <n> --json title -q .title`.
+2. Si un outil de titre de session est disponible (par exemple `set_session_title`, à charger via ToolSearch s'il est seulement listé comme différé), appelle-le avec ce titre.
+3. Sinon, indique en une ligne à l'utilisateur qu'il peut taper `/rename <titre>`. Ne bloque pas le workflow : continue sans attendre.
 
 ## Nettoyage
 Entrée : `<head>`, la branche de la PR fusionnée.

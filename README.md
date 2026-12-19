@@ -11,7 +11,7 @@ Des skills pour travailler par issues GitHub :
 - **`/ticket:hotfix <N>`** : corrige un bug depuis la branche de prod, PR vers la prod ; après `merge`, tag de correctif, build prod et PR de report dans la branche de base.
 - **`/ticket:mise-en-prod [version]`** : tests, fusion de la branche de base dans la branche de prod, tag `vX.Y.Z`, push après confirmation, ferme les issues livrées et passe leur carte en Done, puis build prod.
 - `project` : procédures GitHub Projects utilisées par les autres skills (le Project lié au dépôt, champs Status, Priority, Size…).
-- `procedures` : procédures partagées appelées par `fix`, `feature`, `hotfix` et `merge` (nettoyage du worktree et des branches, suite d'un hotfix fusionné).
+- `procedures` : procédures partagées appelées par `fix`, `feature`, `hotfix` et `merge` (renommage de la session au début d'un ticket, nettoyage du worktree et des branches, suite d'un hotfix fusionné).
 
 ## Installation
 
