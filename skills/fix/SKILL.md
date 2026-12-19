@@ -16,6 +16,7 @@ Dans ce skill, `$ARGUMENTS` désigne le numéro de l'issue seul : retire un éve
 - Ne commite aucun secret (`.env`, credentials).
 
 ## 1. Plan
+Renomme la session : procédure « Renommer la session » du skill `procedures`, avec `<n>` = $ARGUMENTS et le type fix.
 Si le plan de `/ticket:triage $ARGUMENTS` figure déjà dans la conversation, reprends-le. Sinon, invoque le skill `ticket:triage` avec `$ARGUMENTS` (outil Skill) : il analyse le code dans un sous-agent et ne renvoie que le plan. Ne refais pas cette analyse toi-même dans la conversation. Si tu ne peux pas l'invoquer, lance un sous-agent de type Plan chargé de suivre `${CLAUDE_SKILL_DIR}/../triage/SKILL.md` pour l'issue $ARGUMENTS, et reprends le plan qu'il rend. Si le ticket décrit une feature et non un bug, arrête-toi et propose `/ticket:feature $ARGUMENTS`. Si le ticket manque d'informations, arrête-toi et liste les questions à poser.
 
 ## 2. Worktree, puis branche
